@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heavenly Chapters</title>
+<link rel="icon" href="meoww.png">
+
+<style>
+    html, body, * {
+        cursor: url("leaf-cursor.png"), auto !important;
+    }
+   
+:root {
+  --cream: #f4e8d2;
+  --muted: #d1b99e;
+  --line: rgba(231,205,171,.35);
+  --gold: #d5a978;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    linear-gradient(rgba(18,13,10,.48),rgba(18,13,10,.76)),
+    url("heavenly.jpeg") center/cover fixed;
+  background-color: #211710;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.leaves {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.leaf {
+  position: absolute;
+  top: -12%;
+  opacity: .7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(80px,115vh,0) rotate(540deg);
+  }
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px clamp(18px,5vw,70px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(20,14,10,.45);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: clamp(22px,3vw,32px);
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,.09);
+}
+
+.hero {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 75px 18px 55px;
+}
+
+.hero-inner {
+  width: min(760px,100%);
+}
+
+.eyebrow {
+  color: #e1bd91;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font: 11px Arial,sans-serif;
+}
+
+h1 {
+  font-size: clamp(42px,8vw,76px);
+  font-weight: 400;
+  margin: 13px 0;
+  text-shadow: 0 4px 20px #000;
+}
+
+.subtitle {
+  color: #ead8c1;
+  font-size: 17px;
+  margin: 0 auto 28px;
+}
+
+.search-form {
+  display: flex;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid rgba(226,197,160,.7);
+  border-radius: 9px;
+  background: rgba(20,14,11,.88);
+  box-shadow: 0 12px 35px #0008;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--cream);
+  border: 0;
+  outline: 0;
+  padding: 13px 14px;
+  font-size: 16px;
+}
+
+.search-form input::placeholder {
+  color: #c7b19a;
+}
+
+.primary, .small-button {
+  border: 0;
+  border-radius: 6px;
+  background: #a8754d;
+  color: #fff4e5;
+  padding: 12px 19px;
+  transition: .2s;
+  box-shadow: inset 0 0 0 1px #e2bd91;
+}
+
+.primary:hover, .small-button:hover {
+  background: #bd8c61;
+  transform: translateY(-1px);
+}
+
+#status {
+  min-height: 24px;
+  color: #e6c59f;
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.section {
+  width: min(1120px,calc(100% - 32px));
+  margin: 0 auto 42px;
+  padding: 26px;
+  background: rgba(25,18,14,.86);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  backdrop-filter: blur(8px);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 27px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font: 13px Arial,sans-serif;
+}
+
+.genre-list {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+
+.genre-button {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--cream);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font: 13px Arial,sans-serif;
+}
+
+.genre-button:hover,
+.genre-button.active {
+  background: #a8754d;
+  border-color: #e2bd91;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
+  gap: 17px;
+}
+
+.book-card {
+  background: rgba(255,246,230,.08);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  min-height: 285px;
+}
+
+.cover {
+  height: 175px;
+  width: 100%;
+  object-fit: contain;
+  background: rgba(0,0,0,.2);
+  border-radius: 5px;
+  margin-bottom: 11px;
+}
+
+.cover-placeholder {
+  height: 175px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.2);
+  color: #c5a783;
+  font-size: 42px;
+  margin-bottom: 11px;
+}
+
+.book-card h3 {
+  font-size: 17px;
+  font-weight: 400;
+  margin: 0 0 6px;
+}
+
+.book-card p {
+  color: var(--muted);
+  font: 12px/1.5 Arial,sans-serif;
+  margin: 0 0 12px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.small-button {
+  padding: 8px 10px;
+  font: 12px Arial,sans-serif;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,.1);
+}
+
+.review-toggle {
+  margin-top: 9px;
+  width: 100%;
+}
+
+.review-panel {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.review-panel.open {
+  display: block;
+}
+
+.review-panel form {
+  display: grid;
+  gap: 8px;
+}
+
+.review-panel textarea,
+.review-panel input,
+.text-input {
+  width: 100%;
+  background: #241912;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.review-panel textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.review-panel select {
+  background: #241912;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.review-item {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(231,205,171,.18);
+  font: 12px/1.5 Arial,sans-serif;
+  color: #e4d1bb;
+}
+
+.review-item strong {
+  color: #f3dfc6;
+}
+
+.rating-line {
+  color: #e9bf79;
+  margin-bottom: 5px;
+}
+
+.library-tools {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+select {
+  background: #241912;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.account-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.account-box p {
+  color: var(--muted);
+  font: 14px/1.6 Arial,sans-serif;
+}
+
+.account-form {
+  display: grid;
+  gap: 10px;
+}
+
+.account-form input {
+  width: 100%;
+}
+
+.account-message {
+  color: #e4c59e;
+  font: 13px Arial,sans-serif;
+  min-height: 18px;
+}
+
+.note {
+  border-left: 3px solid #b78a62;
+  padding: 10px 13px;
+  background: rgba(255,255,255,.05);
+  color: #d8c2a8;
+  font: 12px/1.6 Arial,sans-serif;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px 38px;
+  color: #d1b99e;
+  font-size: 13px;
+}
+
+.music-button {
+  position: fixed;
+  z-index: 5;
+  top: 15px;
+  right: 15px;
+  background: #795237;
+  color: #fff0df;
+  border: 1px solid #d2ad84;
+  border-radius: 20px;
+  padding: 9px 13px;
+}
+
+@media(max-width:700px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-box {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 18px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="leaves" id="leaves"></div>
+
+<button class="music-button" id="musicButton" type="button">
+  ♫ Music: on
+</button>
+
+<audio id="backgroundMusic" src="music.mp3" autoplay loop preload="auto"></audio>
+
+<header>
+  <a class="brand" href="#">
+    Heavenly <span>Chapters</span>
+  </a>
+
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#library">My library</a>
+    <a href="#account">Account</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="discover">
+
+  <div class="hero-inner">
+
+    <div class="eyebrow">A little haven for readers</div>
+
+    <h1>Heavenly Chapters</h1>
+
+    <p class="subtitle">
+      Find your next favourite story, one chapter at a time.
+    </p>
+
+    <form class="search-form" id="searchForm">
+
+      <input
+        id="bookName"
+        type="search"
+        placeholder="Search by book title, author, or subject..."
+        autocomplete="off"
+        aria-label="Search books"
+      >
+
+      <button class="primary" type="submit">
+        Search
+      </button>
+
+    </form>
+
+    <div id="status" aria-live="polite">
+      A universe of stories is waiting. 🍂
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="section-heading">
+    <h2>Discover books</h2>
+    <span class="hint">Powered by Open Library</span>
+  </div>
+
+  <div class="genre-list" id="genreList">
+
+    <button class="genre-button" data-genre="fantasy">Fantasy</button>
+    <button class="genre-button" data-genre="romance">Romance</button>
+    <button class="genre-button" data-genre="mystery">Mystery</button>
+    <button class="genre-button" data-genre="horror">Horror</button>
+    <button class="genre-button" data-genre="science fiction">Sci-fi</button>
+    <button class="genre-button" data-genre="historical fiction">Historical fiction</button>
+    <button class="genre-button" data-genre="adventure">Adventure</button>
+    <button class="genre-button" data-genre="classics">Classics</button>
+
+  </div>
+
+  <div class="results" id="results">
+    <p class="hint">Search for a title, author, or choose a genre.</p>
+  </div>
+
+</section>
+
+<section class="section" id="library">
+
+  <div class="section-heading">
+    <h2>Your little library</h2>
+    <span class="hint" id="savedCount">0 saved books</span>
+  </div>
+
+  <div class="library-tools">
+
+    <select id="collectionFilter" aria-label="Filter collection">
+      <option value="All">All books</option>
+      <option value="Want to read">Want to read</option>
+      <option value="Currently reading">Currently reading</option>
+      <option value="Finished">Finished</option>
+      <option value="Favorites">Favorites</option>
+    </select>
+
+    <span class="hint" style="align-self:center">
+      Saved on this device
+    </span>
+
+  </div>
+
+  <div class="results" id="libraryResults">
+    <p class="hint">Your saved books will appear here.</p>
+  </div>
+
+</section>
+
+<section class="section" id="account">
+
+  <div class="section-heading">
+    <h2>Your reading corner</h2>
+    <span class="hint" id="accountStatus">Guest mode</span>
+  </div>
+
+  <div class="account-box">
+
+    <div>
+
+      <p>
+        Give your reading corner a name.
+        This demo remembers your name on this device.
+      </p>
+
+      <div class="note">
+        Demo version: books, reviews, and this profile are stored
+        only in this browser. Real accounts and shared reviews
+        can be connected with Firebase later.
+      </div>
+
+    </div>
+
+    <form class="account-form" id="profileForm">
+
+      <input
+        class="text-input"
+        id="profileName"
+        type="text"
+        maxlength="30"
+        placeholder="Your reader name"
+        required
+      >
+
+      <button class="primary" type="submit">
+        Save my profile
+      </button>
+
+      <button
+        class="small-button secondary"
+        type="button"
+        id="clearProfile"
+      >
+        Sign out / clear profile
+      </button>
+
+      <div class="account-message" id="profileMessage" aria-live="polite"></div>
+
+    </form>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Made for the love of stories · Heavenly Chapters 🍁
+</footer>
+
+
+<script>
+
+// FALLING LEAVES
+
+const leavesArea = document.getElementById("leaves");
+
+for (let i = 0; i < 20; i++) {
+
+  const leaf = document.createElement("span");
+
+  leaf.className = "leaf";
+  leaf.textContent = "🍁";
+
+  leaf.style.left = Math.random() * 100 + "%";
+  leaf.style.animationDuration = (9 + Math.random() * 12) + "s";
+  leaf.style.animationDelay = (-Math.random() * 18) + "s";
+  leaf.style.fontSize = (14 + Math.random() * 17) + "px";
+
+  leavesArea.appendChild(leaf);
+
+}
+
+
+// BOOK SEARCH
+
+const searchForm = document.getElementById("searchForm");
+const bookInput = document.getElementById("bookName");
+const statusText = document.getElementById("status");
+const resultsArea = document.getElementById("results");
+const libraryArea = document.getElementById("libraryResults");
+const filter = document.getElementById("collectionFilter");
+
+let savedBooks = JSON.parse(
+  localStorage.getItem("heavenlyBooks") || "[]"
+);
+
+let reviews = JSON.parse(
+  localStorage.getItem("heavenlyReviews") || "{}"
+);
+
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[c]);
+
+}
+
+
+function getReviews(key) {
+  return reviews[key] || [];
+}
+
+
+function averageRating(key) {
+
+  const list = getReviews(key);
+
+  if (!list.length) return "No ratings yet";
+
+  return "★ " + (
+    list.reduce((sum, r) => sum + Number(r.rating), 0) / list.length
+  ).toFixed(1) + "/5";
+
+}
+
+
+// REVIEW SECTION
+
+function reviewPanel(book) {
+
+  const list = getReviews(book.key);
+
+  return `<div class="review-panel" id="reviews-${escapeHTML(book.key)}">
+
+    <div class="rating-line">
+      ${escapeHTML(averageRating(book.key))} · ${list.length} review${list.length === 1 ? "" : "s"}
+    </div>
+
+    <div class="review-list">
+
+      ${list.length
+
+        ? list.map(r => `
+          <div class="review-item">
+            <strong>${escapeHTML(r.name)}</strong> ·
+            ${"★".repeat(Number(r.rating))}${"☆".repeat(5 - Number(r.rating))}
+            <br>
+            ${escapeHTML(r.comment)}
+          </div>
+        `).join("")
+
+        : '<p class="hint">No reviews yet. Be the first to share your thoughts!</p>'
+
+      }
+
+    </div>
+
+    <form data-review-form="${escapeHTML(book.key)}">
+
+      <input
+        name="reviewer"
+        maxlength="30"
+        placeholder="Your reader name"
+        required
+      >
+
+      <select name="rating" aria-label="Rating">
+        <option value="5">5 stars</option>
+        <option value="4">4 stars</option>
+        <option value="3">3 stars</option>
+        <option value="2">2 stars</option>
+        <option value="1">1 star</option>
+      </select>
+
+      <textarea
+        name="comment"
+        maxlength="500"
+        placeholder="Write a short review..."
+        required
+      ></textarea>
+
+      <button class="small-button" type="submit">
+        Post review
+      </button>
+
+    </form>
+
+  </div>`;
+
+}
+
+
+// BOOK CARDS
+
+function bookCard(book, isSaved = false) {
+
+  const cover = book.coverId
+
+    ? `<img class="cover"
+        src="https://covers.openlibrary.org/b/id/${encodeURIComponent(book.coverId)}-M.jpg"
+        alt="Cover of ${escapeHTML(book.title)}"
+        loading="lazy">`
+
+    : `<div class="cover-placeholder">✧</div>`;
+
+  const author = book.author || "Unknown author";
+  const year = book.year || "Year unknown";
+
+  return `<article class="book-card" data-book-key="${escapeHTML(book.key)}">
+
+    ${cover}
+
+    <h3>${escapeHTML(book.title)}</h3>
+
+    <p>
+      ${escapeHTML(author)}<br>
+      ${escapeHTML(year)}
+    </p>
+
+    <div class="card-actions">
+
+      ${isSaved
+
+        ? `<button class="small-button secondary"
+              data-remove="${escapeHTML(book.key)}">
+              Remove
+           </button>
+
+           <select data-status="${escapeHTML(book.key)}" aria-label="Reading status">
+
+             ${["Want to read","Currently reading","Finished","Favorites"].map(s =>
+               `<option value="${s}" ${book.status === s ? "selected" : ""}>${s}</option>`
+             ).join("")}
+
+           </select>`
+
+        : `<button class="small-button" data-save="${escapeHTML(book.key)}">
+             ＋ Add to library
+           </button>`
+
+      }
+
+      <a
+        class="small-button secondary"
+        href="https://openlibrary.org${encodeURI(book.key)}"
+        target="_blank"
+        rel="noopener"
+      >
+        Details
+      </a>
+
+    </div>
+
+    <button
+      class="small-button secondary review-toggle"
+      type="button"
+      data-toggle-reviews="${escapeHTML(book.key)}"
+    >
+      Reviews (${getReviews(book.key).length}) · ${escapeHTML(averageRating(book.key))}
+    </button>
+
+    ${reviewPanel(book)}
+
+  </article>`;
+
+}
+
+
+// SEARCH FUNCTION
+
+async function searchBooks(query, isGenre = false) {
+
+  const clean = query.trim();
+
+  if (!clean) return;
+
+  statusText.textContent = "Searching the shelves... 🍂";
+  resultsArea.innerHTML = "";
+
+  document.querySelectorAll(".genre-button").forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      isGenre && button.dataset.genre === clean.toLowerCase()
+    );
+
+  });
+
+  try {
+
+    const solrQuery = isGenre
+      ? `subject:"${clean}"`
+      : clean;
+
+    const params = new URLSearchParams({
+
+      q: solrQuery,
+
+      fields: "key,title,author_name,first_publish_year,cover_i",
+
+      limit: "20"
+
+    });
+
+    const response = await fetch(
+      "https://openlibrary.org/search.json?" + params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    const books = (data.docs || []).map(item => ({
+
+      key: item.key,
+      title: item.title,
+      author: item.author_name?.[0] || "Unknown author",
+      year: item.first_publish_year,
+      coverId: item.cover_i
+
+    })).filter(book => book.key && book.title);
+
+
+    if (!books.length) {
+
+      resultsArea.innerHTML =
+        '<p class="hint">No matching books found. Try another word or genre.</p>';
+
+      statusText.textContent = "No results this time. Try a different search.";
+
+      return;
+
+    }
+
+    resultsArea.innerHTML = books.map(book => bookCard(book)).join("");
+
+    statusText.textContent =
+      `Found ${books.length} books. Happy browsing!`;
+
+  } catch (error) {
+
+    console.error("Book search failed:", error);
+
+    resultsArea.innerHTML =
+      '<p class="hint">The catalogue could not be reached. Please try again in a moment.</p>';
+
+    statusText.textContent =
+      "Book search failed. Check the browser console if it keeps happening.";
+
+  }
+
+}
+
+
+searchForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  searchBooks(bookInput.value, false);
+
+});
+
+
+document.getElementById("genreList").addEventListener("click", event => {
+
+  const button = event.target.closest("[data-genre]");
+
+  if (!button) return;
+
+  bookInput.value = button.dataset.genre;
+
+  searchBooks(button.dataset.genre, true);
+
+});
+
+
+// SAVE BOOKS
+
+function saveBooks() {
+
+  localStorage.setItem(
+    "heavenlyBooks",
+    JSON.stringify(savedBooks)
+  );
+
+  renderLibrary();
+
+}
+
+
+function findBookFromCard(card) {
+
+  const title = card.querySelector("h3")?.textContent || "Untitled";
+
+  const details = (
+    card.querySelector("p")?.innerText || ""
+  ).split("\n");
+
+  const image = card.querySelector("img");
+
+  const match = image?.src.match(/\/b\/id\/(\d+)-M/);
+
+  return {
+
+    key: card.dataset.bookKey,
+    title,
+    author: details[0] || "Unknown author",
+    year: details[1] || "",
+    coverId: match?.[1] || null
+
+  };
+
+}
+
+
+document.addEventListener("click", event => {
+
+  const saveButton = event.target.closest("[data-save]");
+
+  if (saveButton) {
+
+    const card = saveButton.closest(".book-card");
+
+    const book = findBookFromCard(card);
+
+    if (!savedBooks.some(item => item.key === book.key)) {
+
+      savedBooks.push({
+        ...book,
+        status: "Want to read"
+      });
+
+      saveBooks();
+
+      saveButton.textContent = "Added ✓";
+      saveButton.disabled = true;
+
+    }
+
+    return;
+
+  }
+
+
+  const removeButton = event.target.closest("[data-remove]");
+
+  if (removeButton) {
+
+    savedBooks = savedBooks.filter(
+      book => book.key !== removeButton.dataset.remove
+    );
+
+    saveBooks();
+
+    return;
+
+  }
+
+
+  const reviewButton = event.target.closest("[data-toggle-reviews]");
+
+  if (reviewButton) {
+
+    const panel = document.getElementById(
+      "reviews-" + CSS.escape(reviewButton.dataset.toggleReviews)
+    );
+
+    if (panel) {
+      panel.classList.toggle("open");
+    }
+
+  }
+
+});
+
+
+// CHANGE READING STATUS
+
+document.addEventListener("change", event => {
+
+  const select = event.target.closest("[data-status]");
+
+  if (!select) return;
+
+  const book = savedBooks.find(
+    item => item.key === select.dataset.status
+  );
+
+  if (book) {
+
+    book.status = select.value;
+
+    saveBooks();
+
+  }
+
+});
+
+
+// POST REVIEWS
+
+document.addEventListener("submit", event => {
+
+  const form = event.target.closest("[data-review-form]");
+
+  if (!form) return;
+
+  event.preventDefault();
+
+  const key = form.dataset.reviewForm;
+
+  const name = form.elements.reviewer.value.trim();
+
+  const rating = Number(form.elements.rating.value);
+
+  const comment = form.elements.comment.value.trim();
+
+  if (!name || !comment) return;
+
+  if (!reviews[key]) {
+    reviews[key] = [];
+  }
+
+  reviews[key].unshift({
+
+    name,
+    rating,
+    comment,
+    date: new Date().toISOString()
+
+  });
+
+  localStorage.setItem(
+    "heavenlyReviews",
+    JSON.stringify(reviews)
+  );
+
+  const card = form.closest(".book-card");
+
+  const book = findBookFromCard(card);
+
+  card.outerHTML = bookCard(
+    {
+      ...book,
+      status: savedBooks.find(b => b.key === key)?.status
+    },
+    savedBooks.some(b => b.key === key)
+  );
+
+  const replacement = document.querySelector(
+    `.book-card[data-book-key="${CSS.escape(key)}"] .review-panel`
+  );
+
+  replacement?.classList.add("open");
+
+});
+
+
+// LIBRARY
+
+filter.addEventListener("change", renderLibrary);
+
+
+function renderLibrary() {
+
+  const selected = filter.value;
+
+  const books = savedBooks.filter(
+    book => selected === "All" || book.status === selected
+  );
+
+  document.getElementById("savedCount").textContent =
+    `${savedBooks.length} saved book${savedBooks.length === 1 ? "" : "s"}`;
+
+  libraryArea.innerHTML = books.length
+
+    ? books.map(book => bookCard(book, true)).join("")
+
+    : '<p class="hint">Nothing here yet. Search for a book and add it to your library.</p>';
+
+}
+
+
+renderLibrary();
+
+
+// PROFILE
+
+const profileForm = document.getElementById("profileForm");
+
+const profileName = document.getElementById("profileName");
+
+const profileMessage = document.getElementById("profileMessage");
+
+
+function loadProfile() {
+
+  const name = localStorage.getItem("heavenlyReaderName") || "";
+
+  profileName.value = name;
+
+  document.getElementById("accountStatus").textContent =
+    name ? `Welcome, ${name}` : "Guest mode";
+
+}
+
+
+profileForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const name = profileName.value.trim();
+
+  if (!name) return;
+
+  localStorage.setItem("heavenlyReaderName", name);
+
+  loadProfile();
+
+  profileMessage.textContent =
+    "Your reader profile has been saved on this device.";
+
+});
+
+
+document.getElementById("clearProfile").addEventListener("click", () => {
+
+  localStorage.removeItem("heavenlyReaderName");
+
+  loadProfile();
+
+  profileMessage.textContent = "Profile cleared.";
+
+});
+
+
+loadProfile();
+
+
+// BACKGROUND MUSIC
+
+const audio = document.getElementById("backgroundMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+let musicStarted = false;
+
+
+async function startMusic() {
+
+  try {
+
+    await audio.play();
+
+    musicStarted = true;
+
+    musicButton.textContent = "♫ Music: on";
+
+  } catch (error) {
+
+    musicButton.textContent = "♫ Tap for music";
+
+  }
+
+}
+
+
+audio.addEventListener("error", () => {
+
+  musicButton.textContent = "♫ Add music.mp3";
+
+});
+
+
+musicButton.addEventListener("click", async () => {
+
+  if (audio.paused) {
+
+    await startMusic();
+
+  } else {
+
+    audio.pause();
+
+    musicButton.textContent = "♫ Music: off";
+
+  }
+
+});
+
+
+["pointerdown","keydown","touchstart"].forEach(type => {
+
+  document.addEventListener(type, () => {
+
+    if (!musicStarted && audio.paused) {
+      startMusic();
+    }
+
+  }, { once: true });
+
+});
+
+
+startMusic();
+
+</script>
+
+</body>
+</html>
